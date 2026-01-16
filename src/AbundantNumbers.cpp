@@ -16,9 +16,56 @@ string abundantNum(){
     int numInput = 0;
     int numSum = 0;
     string result;
-    
+
     //TODO: Create a loop that will execute the program until the user inputs -1
-        cout << "Enter a number (-1 to quit): ";
+/*while (numInput != -1){
+    numSum = 0;
+    cout << "Enter a number (-1 to quit): \n";
+    cin >> numInput;
+    for (int cnt = 0; cnt < numInput; cnt++){
+        if (numInput % cnt == 0){
+            factors.push_back(cnt);
+        }
+    }
+    for (int factor: factors){
+        numSum += factor;
+    }
+    if (numSum > numInput){
+        cout << numInput << "is abundant\n";
+    } else if (numSum < numInput){
+        cout << numInput << "is deficient\n";
+    } else if (numSum == numInput){
+        cout << numInput << "is perfect\n";
+    } else {
+        cout << "An error occured, please try again\n";
+    }
+}
+*/
+
+while (true){
+    std::cout << "Enter a number (-1 to quit): ";
+    cin >> numInput;
+    if(numInput == -1){
+        break;
+    }
+
+    for (int i = 1; i < numInput; i++){
+        if (numInput % i == 0){
+            numSum += i;
+        }
+    }
+
+    if (numSum > numInput){
+        result = " is abundant\n";
+    } else if (numSum < numInput){
+        result = " is deficient\n";
+    } else if (numSum == numInput){
+        result = " is perfect\n";
+    } else {
+        result = "An error occured, please try again\n";
+    }
+
+    numSum = 0;
         //TODO: Prompt the user to input a number. Use the numInput variable.
 
         //TODO: Create the main logic that will calculate if a number is abundant
@@ -44,6 +91,8 @@ string abundantNum(){
         ss_input.clear(); // Clear any error flags
         ss_result.str("");
         ss_result.clear();
+
+}
      
     return testResult;
 }
